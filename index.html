@@ -1,18 +1,343 @@
-<h1>Simple Launcher</h1>
-<a href="https://github.com/exploorer/files/releases/download/files/intaller.exe"
-   target="_blank"
-   rel="noopener noreferrer">
-   Скачать Simple Launcher устновщик
-</a>
-<a href="https://github.com/exploorer/files/releases/download/files/SLv2.exe"
-   target="_blank"
-   rel="noopener noreferrer">
-   Скачать Simplelauncher one file .exe
-</a>
-<a href="https://github.com/exploorer/files/releases/download/files/SL.zip"
-   target="_blank"
-   rel="noopener noreferrer">
-   Скачать Simplelauncher 
-</a>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Launcher — Скачать</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
+        body {
+            margin: 0;
+            padding: 24px 12px;
+            min-height: 100vh;
+            background-color: #dcdcdc;
+            background-image: linear-gradient(180deg, #e8e8e8 0%, #cfcfcf 100%);
+            font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+            color: #000000;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
 
+        /* Главное окно */
+        .launcher-window {
+            width: 100%;
+            max-width: 620px;
+            background-color: #f0f0f0;
+            border: 2px solid;
+            border-color: #ffffff #808080 #808080 #ffffff;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+            padding: 14px;
+        }
+
+        /* Шапка */
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 6px 4px 10px 4px;
+        }
+
+        .header-icon {
+            width: 36px;
+            height: 36px;
+            image-rendering: pixelated;
+            flex-shrink: 0;
+        }
+
+        .header-title {
+            margin: 0;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+        }
+
+        .header-subtitle {
+            margin: 2px 0 0 0;
+            font-size: 12px;
+            color: #555555;
+        }
+
+        /* Внутренняя панель */
+        .panel {
+            background-color: #ffffff;
+            border: 1px solid #a0a0a0;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+
+        .panel-title {
+            font-size: 13px;
+            font-weight: 700;
+            margin: 0 0 10px 0;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #e0e0e0;
+            color: #222222;
+        }
+
+        /* Кнопки скачивания */
+        .download-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .download-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-decoration: none;
+            color: #000000;
+            background-color: #e1e1e1;
+            border: 2px solid;
+            border-color: #ffffff #808080 #808080 #ffffff;
+            padding: 9px 12px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.12s ease;
+        }
+
+        .download-btn:hover {
+            background-color: #d0d0d0;
+        }
+
+        .download-btn:active {
+            border-color: #808080 #ffffff #ffffff #808080;
+            background-color: #cccccc;
+        }
+
+        .download-btn .tag {
+            font-size: 11px;
+            font-weight: 400;
+            color: #333333;
+            background-color: #f8f8f8;
+            border: 1px solid #a0a0a0;
+            padding: 2px 6px;
+            margin-left: 8px;
+            white-space: nowrap;
+        }
+
+        .download-btn.primary {
+            background-color: #e8eef5;
+            border-color: #ffffff #6f88a8 #6f88a8 #ffffff;
+        }
+
+        .download-btn.primary:hover {
+            background-color: #dbe5f0;
+        }
+
+        .download-btn small {
+            display: block;
+            font-weight: 400;
+            font-size: 11px;
+            color: #444444;
+            margin-top: 2px;
+        }
+
+        /* Особенности */
+        .features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px 14px;
+            font-size: 12px;
+            color: #333333;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 7px;
+            height: 7px;
+            background-color: #4c9e38;
+            border: 1px solid #2f6b22;
+            flex-shrink: 0;
+        }
+
+        /* Debug-блок */
+        .debug-panel {
+            display: none;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed #a0a0a0;
+        }
+
+        .debug-panel.open {
+            display: block;
+        }
+
+        .debug-note {
+            font-size: 11px;
+            color: #555555;
+            margin: 0 0 8px 0;
+        }
+
+        /* Нижняя строка */
+        .footer-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4px 2px 0 2px;
+            font-size: 12px;
+            color: #888888;
+            user-select: none;
+        }
+
+        .debug-link {
+            color: #0066cc;
+            text-decoration: underline;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .debug-link:hover {
+            color: #004499;
+        }
+
+        .status-badge {
+            color: #444444;
+        }
+
+        @media (max-width: 520px) {
+            .features {
+                grid-template-columns: 1fr;
+            }
+            .download-btn {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+            }
+            .download-btn .tag {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="launcher-window">
+        <!-- Шапка -->
+        <div class="header">
+            <!-- Пиксельный травяной блок (как иконка лаунчера) -->
+            <svg class="header-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+                <rect width="16" height="16" fill="#4c9e38"/>
+                <rect x="0" y="0" width="16" height="1" fill="#73c257"/>
+                <rect x="1" y="1" width="2" height="2" fill="#73c257"/>
+                <rect x="11" y="1" width="2" height="2" fill="#73c257"/>
+                <rect x="0" y="5" width="16" height="11" fill="#7a5432"/>
+                <rect x="1" y="6" width="2" height="2" fill="#73c257"/>
+                <rect x="12" y="6" width="2" height="2" fill="#73c257"/>
+                <rect x="2" y="9" width="2" height="2" fill="#5c3d24"/>
+                <rect x="8" y="10" width="2" height="2" fill="#5c3d24"/>
+                <rect x="6" y="12" width="2" height="2" fill="#5c3d24"/>
+                <rect x="12" y="14" width="2" height="2" fill="#5c3d24"/>
+            </svg>
+            <div>
+                <h1 class="header-title">Simple Launcher</h1>
+                <p class="header-subtitle">Классический лаунчер Minecraft с Fabric, Forge и OptiFine</p>
+            </div>
+        </div>
+
+        <!-- Скачивание -->
+        <div class="panel">
+            <h2 class="panel-title">Скачать Simple Launcher</h2>
+            <div class="download-list">
+                <a class="download-btn primary"
+                   href="https://github.com/exploorer/files/releases/download/files/intaller.exe"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    <span>
+                        Скачать установщик
+                        <small>Удобная установка с выбором папки и ярлыками</small>
+                    </span>
+                    <span class="tag">intaller.exe · рекомендуется</span>
+                </a>
+
+                <a class="download-btn"
+                   href="https://github.com/exploorer/files/releases/download/files/SLv2.exe"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    <span>
+                        Скачать Simple Launcher — один файл
+                        <small>Портативная версия .exe без установки</small>
+                    </span>
+                    <span class="tag">SLv2.exe</span>
+                </a>
+
+                <a class="download-btn"
+                   href="https://github.com/exploorer/files/releases/download/files/SL.zip"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    <span>
+                        Скачать Simple Launcher — программа с файлами
+                        <small>Архив с файлами программы</small>
+                    </span>
+                    <span class="tag">SL.zip</span>
+                </a>
+            </div>
+
+            <!-- Debug-версии (открываются по ссылке внизу) -->
+            <div id="debugPanel" class="debug-panel">
+                <p class="debug-note">
+                    Debug-версии выводят подробный лог работы лаунчера в консоль Python. Ставятся в отдельную папку.
+                </p>
+                <div class="download-list">
+                    <a class="download-btn"
+                       href="https://github.com/exploorer/files/releases/download/files/SLv2debug.exe"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        <span>Один файл (debug)</span>
+                        <span class="tag">SLv2debug.exe</span>
+                    </a>
+
+                    <a class="download-btn"
+                       href="https://github.com/exploorer/files/releases/download/files/SLdebug.zip"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        <span>Программа с файлами (debug)</span>
+                        <span class="tag">SLdebug.zip</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Возможности -->
+        <div class="panel">
+            <h2 class="panel-title">Что внутри</h2>
+            <div class="features">
+                <div class="feature-item"><span class="dot"></span> Fabric, Forge, OptiFine</div>
+                <div class="feature-item"><span class="dot"></span> Авто-подбор Java 8 / 17 / 21</div>
+                <div class="feature-item"><span class="dot"></span> Менеджер аккаунтов</div>
+                <div class="feature-item"><span class="dot"></span> Настройка ОЗУ и папки игры</div>
+                <div class="feature-item"><span class="dot"></span> Смена цвета и фона окна</div>
+                <div class="feature-item"><span class="dot"></span> Защита от двойного запуска</div>
+                <div class="feature-item"><span class="dot"></span> Авто-обновление версий</div>
+                <div class="feature-item"><span class="dot"></span> Журнал событий и консоль</div>
+            </div>
+        </div>
+
+        <!-- Нижняя строка -->
+        <div class="footer-bar">
+            <span class="status-badge">Simple Launcher Website v1.0</span>
+            <span id="debugToggle" class="debug-link">Debug-версии ▸</span>
+        </div>
+    </div>
+
+    <script>
+        const toggle = document.getElementById('debugToggle');
+        const panel = document.getElementById('debugPanel');
+
+        toggle.addEventListener('click', () => {
+            const isOpen = panel.classList.toggle('open');
+            toggle.textContent = isOpen ? 'Debug-версии ▾' : 'Debug-версии ▸';
+        });
+    </script>
+</body>
+</html>
